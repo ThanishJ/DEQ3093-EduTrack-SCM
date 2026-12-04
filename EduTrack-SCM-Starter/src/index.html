@@ -20,9 +20,10 @@
         <label for="username">Username</label>
         <input id="username" autocomplete="username" placeholder="e.g. student01" required>
         <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="current-password" placeholder="Enter any password" required>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
         <button type="submit">Sign in</button>
-        <p class="hint">Demo only: any non-empty username and password will work.</p>
+        <p id="loginError" class="hint" hidden style="color:#c0392b">Invalid username or password.</p>
+        <p class="hint">Demo account: student01 / Edu@2026</p>
       </form>
     </section>
 
