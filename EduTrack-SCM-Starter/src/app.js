@@ -20,11 +20,19 @@ const mockStudent = {
 const loginPanel = document.querySelector("#loginPanel");
 const appPanel = document.querySelector("#appPanel");
 
+const DEMO_USER = "student01";
+const DEMO_PASSWORD = "Edu@2026";
+
 document.querySelector("#loginForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const username = document.querySelector("#username").value.trim();
   const password = document.querySelector("#password").value.trim();
-  if (!username || !password) return;
+  const error = document.querySelector("#loginError");
+  if (username !== DEMO_USER || password.toLowerCase() !== DEMO_PASSWORD) {
+    error.hidden = false;
+    return;
+  }
+  error.hidden = true;
   loginPanel.hidden = true;
   appPanel.hidden = false;
   renderDashboard();
@@ -50,7 +58,7 @@ function renderDashboard() {
   ).join("");
 
   document.querySelector("#portfolioList").innerHTML = mockStudent.portfolio.map((item) =>
-    `<article class="portfolio-item"><strong>${item.title}</strong><small>${item.type} · ${item.date}</small></article>`
+   `<article class="portfolio-item"><strong>${item.title}</strong><small>${item.type} · ${item.date}</small></article>`
   ).join("");
 }
 
