@@ -1,0 +1,8 @@
+Requirement ID,Design Reference,Code Reference,Test Case,Change Request
+FR-01,Login UI / application flow,src/index.html; src/app.js,TC-001; TC-002,CR-001
+FR-02,Dashboard layout,src/index.html; src/app.js,TC-001,CR-001
+FR-03,Student profile component,src/index.html; src/app.js,TC-003,
+FR-04,Portfolio component,src/index.html; src/app.js,TC-004,
+FR-05,Assessment component,src/index.html; src/app.js,TC-005,
+FR-06,Report export action,src/index.html; src/app.js,TC-006,CR-002
+FR-07,Sign-out flow,src/index.html; src/app.js,TC-007,

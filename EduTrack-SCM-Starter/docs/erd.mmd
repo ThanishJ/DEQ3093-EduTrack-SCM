@@ -1,0 +1,23 @@
+erDiagram
+  STUDENT ||--o{ PORTFOLIO_ENTRY : owns
+  STUDENT ||--o{ ASSESSMENT : receives
+  STUDENT {
+    string student_id PK
+    string full_name
+    string programme
+    string email
+  }
+  PORTFOLIO_ENTRY {
+    int portfolio_id PK
+    string student_id FK
+    string title
+    string category
+    date submitted_date
+  }
+  ASSESSMENT {
+    int assessment_id PK
+    string student_id FK
+    string assessment_name
+    int score
+    string status
+  }

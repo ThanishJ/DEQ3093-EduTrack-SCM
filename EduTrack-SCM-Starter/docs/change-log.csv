@@ -1,0 +1,5 @@
+CR ID,Title,Status,Decision,Priority,Affected CIs,Branch,PR,Verification
+CR-001,Fix demo login validation,Submitted,Pending,Critical,CI-006; CI-007,hotfix/login-authentication,,Pending
+CR-002,Add PDF-style report export,Submitted,Pending,Medium,CI-006; CI-007,feature/pdf-export,,Pending
+CR-003,Improve dashboard rendering efficiency,Submitted,Pending,Medium,CI-006,feature/dashboard-optimization,,Pending
+CR-004,Add QR attendance feature,Submitted,Pending,Low,CI-001; CI-002,,Not applicable,Deferred candidate

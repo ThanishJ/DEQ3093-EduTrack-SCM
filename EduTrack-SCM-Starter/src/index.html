@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduTrack | Student Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">EduTrack<span>.</span></div>
+    <div class="top-meta">Student Portfolio & Assessment</div>
+  </header>
+  <main class="container">
+    <section id="loginPanel" class="panel login-panel">
+      <p class="eyebrow">EDUCATION MANAGEMENT</p>
+      <h1>Welcome to EduTrack</h1>
+      <p class="muted">Sign in to view your academic portfolio.</p>
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" autocomplete="username" placeholder="e.g. student01" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter any password" required>
+        <button type="submit">Sign in</button>
+        <p class="hint">Demo only: any non-empty username and password will work.</p>
+      </form>
+    </section>
+
+    <section id="appPanel" hidden>
+      <div class="welcome-row">
+        <div><p class="eyebrow">STUDENT DASHBOARD</p><h1 id="welcomeName">Welcome</h1><p class="muted">Your academic overview at a glance.</p></div>
+        <button id="logoutButton" class="secondary">Sign out</button>
+      </div>
+      <div class="stats">
+        <article class="stat"><span>Current GPA</span><strong id="gpa">3.72</strong></article>
+        <article class="stat"><span>Completed assessments</span><strong id="assessmentCount">4</strong></article>
+        <article class="stat"><span>Portfolio entries</span><strong id="portfolioCount">3</strong></article>
+      </div>
+      <div class="grid">
+        <section class="panel">
+          <h2>Student profile</h2>
+          <dl class="profile">
+            <div><dt>Student ID</dt><dd id="studentId">DT2026001</dd></div>
+            <div><dt>Programme</dt><dd id="programme">Diploma in Information Technology</dd></div>
+            <div><dt>Year</dt><dd>Year 2</dd></div>
+            <div><dt>Email</dt><dd id="email">student01@example.edu</dd></div>
+          </dl>
+        </section>
+        <section class="panel">
+          <div class="section-heading"><h2>Assessment results</h2><button id="exportButton" class="small">Export report</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Assessment</th><th>Score</th><th>Status</th></tr></thead><tbody id="assessmentRows"></tbody></table></div>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Academic portfolio</h2>
+        <div id="portfolioList" class="portfolio-list"></div>
+      </section>
+      <p class="footer-note">EduTrack demo • All records are fictional mock data.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
