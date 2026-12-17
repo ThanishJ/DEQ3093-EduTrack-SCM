@@ -44,22 +44,22 @@ document.querySelector("#logoutButton").addEventListener("click", () => {
   document.querySelector("#loginForm").reset();
 });
 
+const elementCache = {};
+const $ = (id) => elementCache[id] ??= document.getElementById(id);
+
 function renderDashboard() {
-  document.querySelector("#welcomeName").textContent = `Welcome, ${mockStudent.name}`;
-  document.querySelector("#studentId").textContent = mockStudent.id;
-  document.querySelector("#programme").textContent = mockStudent.programme;
-  document.querySelector("#email").textContent = mockStudent.email;
-  document.querySelector("#gpa").textContent = mockStudent.gpa;
-  document.querySelector("#assessmentCount").textContent = mockStudent.assessments.length;
-  document.querySelector("#portfolioCount").textContent = mockStudent.portfolio.length;
-
-  document.querySelector("#assessmentRows").innerHTML = mockStudent.assessments.map((item) =>
-    `<tr><td>${item.name}</td><td>${item.score}</td><td class="status">${item.status}</td></tr>`
-  ).join("");
-
-  document.querySelector("#portfolioList").innerHTML = mockStudent.portfolio.map((item) =>
-   `<article class="portfolio-item"><strong>${item.title}</strong><small>${item.type} · ${item.date}</small></article>`
-  ).join("");
+  const s = mockStudent;
+  $("welcomeName").textContent = `Welcome, ${s.name}`;
+  $("studentId").textContent = s.id;
+  $("programme").textContent = s.programme;
+  $("email").textContent = s.email;
+  $("gpa").textContent = s.gpa;
+  $("assessmentCount").textContent = s.assessments.length;
+  $("portfolioCount").textContent = s.portfolio.length;
+  $("assessmentRows").innerHTML = s.assessments.map((a) =>
+    `<tr><td>${a.name}</td><td>${a.score}</td><td class="status">${a.status}</td></tr>`).join("");
+  $("portfolioList").innerHTML = s.portfolio.map((p) =>
+    `<article class="portfolio-item"><strong>${p.title}</strong><small>${p.type} · ${p.date}</small></article>`).join("");
 }
 
 document.querySelector("#exportButton").addEventListener("click", () => {
