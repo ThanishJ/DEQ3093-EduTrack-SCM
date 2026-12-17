@@ -4,7 +4,7 @@
 |---|---|
 | CI ID | CI-010 |
 | File | tests/test-cases.md |
-| Version | 1.1 |
+| Version | 1.2 |
 | Owner | QA Lead (Iwana Qistyna) |
 | Linked requirements | docs/02-requirements.md (FR-01 to FR-07) |
 
@@ -19,6 +19,7 @@
 | TC-05 | FR-04, FR-05 (UR-02) | CR-003 | 1. Log in successfully 2. Check the Assessments and Portfolio sections | Valid login (as TC-01) | Dashboard shows all 4 assessments (name, score, status) and all 3 portfolio items; counters show 4 and 3 | | Not run |
 | TC-06 | FR-03 | – | 1. Log in successfully 2. Check the profile section | Valid login (as TC-01) | Student ID, programme and email are displayed | | Not run |
 | TC-07 | FR-07 (UR-04) | – | 1. Log in successfully 2. Click Sign out | Valid login (as TC-01) | Login screen reappears and the form is cleared | | Not run |
+| TC-08 | FR-04, FR-05 (performance) | CR-003 | 1. Log in successfully 2. Open DevTools Console 3. Run `renderDashboard()` 1000 times and record the average time per render (3 runs) | Valid login (as TC-01) | Average render time is not slower than the v1.0.0 baseline (0.0601 ms on the QA laptop) and TC-05 still passes | | Not run |
 
 ## Notes
 - TC-01 to TC-05 are required by the QA checklist. TC-06 and TC-07 make sure every functional requirement (FR-01 to FR-07) has at least one test for the traceability matrix.
