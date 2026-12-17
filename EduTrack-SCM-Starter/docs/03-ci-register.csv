@@ -1,13 +1,15 @@
 CI ID,Configuration Item,File Path,Owner,Version,Status
-CI-001,Software Requirements Specification,EduTrack-SCM-Starter/docs/02-requirements.md,Project Manager,1.0,Draft
-CI-002,System Design Document,EduTrack-SCM-Starter/docs/04-system-design.md,System Architect,1.0,Draft
-CI-003,System Architecture Diagram,docs/design/EduTrack System Architecture.png,System Architect,1.0,Under review
-CI-004,Entity Relationship Diagram,docs/design/EduTrack ERD Database Relationships.png,System Architect,1.0,Under review
-CI-005,Use Case Diagram,docs/design/EduTrack UML Use Case Diagram.png,System Architect,1.0,Under review
-CI-006,Login and dashboard source code,EduTrack-SCM-Starter/src/app.js,Lead Developer,1.0,Under review
-CI-007,User interface source code,EduTrack-SCM-Starter/src/index.html,Lead Developer,1.0,Under review
-CI-008,Style sheet,EduTrack-SCM-Starter/src/styles.css,Lead Developer,1.0,Under review
-CI-009,CI workflow configuration (YAML),.github/workflows/ci.yml,QA Lead,1.0,Planned
-CI-010,Test case document,EduTrack-SCM-Starter/tests/test-cases.md,QA Lead,1.0,Draft
-CI-011,Change log,EduTrack-SCM-Starter/docs/change-log.csv,Configuration Manager,1.0,Active
-CI-012,Change request template,.github/ISSUE_TEMPLATE/change_request.md,Configuration Manager,1.0,Active
+CI-001,Software Requirements Specification,docs/requirements.md,Project Manager,1.0,Planned
+CI-002,System Design Document,docs/system-design.md,System Architect,1.0,Planned
+CI-003,System Architecture Diagram,docs/design/architecture.png,System Architect,1.0,Planned
+CI-004,Entity Relationship Diagram,docs/design/erd.png,System Architect,1.0,Planned
+CI-005,Use Case Diagram,docs/design/use-case.png,System Architect,1.0,Planned
+CI-006,Application logic,src/app.js,Lead Developer,1.0,Planned
+CI-007,User interface,src/index.html,Lead Developer,1.0,Planned
+CI-008,Style sheet,src/styles.css,Lead Developer,1.0,Planned
+CI-009,CI workflow (YAML),.github/workflows/ci.yml,QA Lead,1.0,Planned
+CI-010,Test cases,tests/test-cases.md,QA Lead,1.0,Planned
+CI-011,Change log,docs/change-log.csv,Configuration Manager,1.0,Planned
+CI-012,Traceability matrix,EduTrack-SCM-Starter/docs/traceability-matrix.csv,Configuration Manager,1.0,Active
+CI-013,Release notes,EduTrack-SCM-Starter/RELEASE_NOTES.md,Project Manager,1.0,Planned
+CI-014,QA test results,EduTrack-SCM-Starter/tests/test-results.md,QA Lead,1.0,Planned
