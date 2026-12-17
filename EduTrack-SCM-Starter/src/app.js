@@ -57,19 +57,12 @@ function renderDashboard() {
     `<tr><td>${item.name}</td><td>${item.score}</td><td class="status">${item.status}</td></tr>`
   ).join("");
 
-  document.querySelector("#portfolioList").innerHTML = mockStudent.portfolio.map((item) =>
+    document.querySelector("#portfolioList").innerHTML = mockStudent.portfolio.map((item) =>
    `<article class="portfolio-item"><strong>${item.title}</strong><small>${item.type} · ${item.date}</small></article>`
   ).join("");
+  document.querySelector("#exportButton").disabled = mockStudent.assessments.length === 0;
 }
 
 document.querySelector("#exportButton").addEventListener("click", () => {
-  const report = `EduTrack Academic Report\nStudent: ${mockStudent.name}\nStudent ID: ${mockStudent.id}\nGPA: ${mockStudent.gpa}\n\nAssessments\n` +
-    mockStudent.assessments.map((a) => `${a.name}: ${a.score} (${a.status})`).join("\n");
-  const blob = new Blob([report], { type: "text/plain" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "edutrack-assessment-report.txt";
-  link.click();
-  URL.revokeObjectURL(url);
+  window.print();
 });
