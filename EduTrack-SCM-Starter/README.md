@@ -26,5 +26,5 @@ Create tags only after the corresponding documents/artifacts have been reviewed 
 - `v1.0.0-des`: approved design documents
 - `v1.0.0-prod`: frozen product package and QA evidence
 
-## Important
-Use fictional names and marks only. Record actual team work in GitHub Issues, commits, pull requests and Actions runs. Do not fabricate screenshots, approvals, test results or commit contributions.
+
+
