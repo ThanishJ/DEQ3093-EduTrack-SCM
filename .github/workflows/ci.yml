@@ -41,5 +41,5 @@ jobs:
       - name: JavaScript syntax check (app.js)
         run: node --check "$APP_DIR/app.js"
 
-      - name: Run unit tests (TC-02, TC-03)
+      - name: Run unit tests (TC-01 to TC-03)
         run: node --test tests/unit/login.test.js
