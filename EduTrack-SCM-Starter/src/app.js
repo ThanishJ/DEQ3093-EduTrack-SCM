@@ -47,8 +47,8 @@ document.querySelector("#logoutButton").addEventListener("click", () => {
 const elementCache = {};
 const $ = (id) => elementCache[id] ??= document.getElementById(id);
 
-function renderDashboard() {
-  const s = mockStudent;
+function renderDashboard() { 
+const s = mockStudent;
   $("welcomeName").textContent = `Welcome, ${s.name}`;
   $("studentId").textContent = s.id;
   $("programme").textContent = s.programme;
@@ -60,16 +60,9 @@ function renderDashboard() {
     `<tr><td>${a.name}</td><td>${a.score}</td><td class="status">${a.status}</td></tr>`).join("");
   $("portfolioList").innerHTML = s.portfolio.map((p) =>
     `<article class="portfolio-item"><strong>${p.title}</strong><small>${p.type} · ${p.date}</small></article>`).join("");
+  $("exportButton").disabled = s.assessments.length === 0;
 }
 
 document.querySelector("#exportButton").addEventListener("click", () => {
-  const report = `EduTrack Academic Report\nStudent: ${mockStudent.name}\nStudent ID: ${mockStudent.id}\nGPA: ${mockStudent.gpa}\n\nAssessments\n` +
-    mockStudent.assessments.map((a) => `${a.name}: ${a.score} (${a.status})`).join("\n");
-  const blob = new Blob([report], { type: "text/plain" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "edutrack-assessment-report.txt";
-  link.click();
-  URL.revokeObjectURL(url);
+  window.print();
 });
