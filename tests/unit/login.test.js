@@ -41,3 +41,9 @@ test("TC-03: wrong username is rejected", () => {
   assert.strictEqual(result.dashboardShown, false);
   assert.strictEqual(result.errorShown, true);
 });
+
+test("TC-01: valid login opens the dashboard (CR-001)", () => {
+  const result = tryLogin("student01", "Edu@2026");
+  assert.strictEqual(result.dashboardShown, true);
+  assert.strictEqual(result.errorShown, false);
+});
