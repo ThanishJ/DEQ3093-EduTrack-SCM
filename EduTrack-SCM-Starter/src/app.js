@@ -26,9 +26,9 @@ const DEMO_PASSWORD = "Edu@2026";
 document.querySelector("#loginForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const username = document.querySelector("#username").value.trim();
-  const password = document.querySelector("#password").value.trim();
+  const password = document.querySelector("#password").value;
   const error = document.querySelector("#loginError");
-  if (username !== DEMO_USER || password.toLowerCase() !== DEMO_PASSWORD) {
+  if (username !== DEMO_USER || password !== DEMO_PASSWORD) {
     error.hidden = false;
     return;
   }
