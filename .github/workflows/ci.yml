@@ -1,12 +1,45 @@
-name: CI
+name: EduTrack CI
+
+# CI-009: runs on every push and pull request to develop and main
 on:
   push:
+    branches: [develop, main]
   pull_request:
+    branches: [develop, main]
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Check JavaScript syntax
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Find app folder (src/ or EduTrack-SCM-Starter/src/)
         run: |
-          if [ -f src/app.js ]; then node --check src/app.js; else echo "src/app.js belum ada"; fi
+          if [ -f src/app.js ] && [ -f src/index.html ]; then
+            APP_DIR=src
+          elif [ -f EduTrack-SCM-Starter/src/app.js ] && [ -f EduTrack-SCM-Starter/src/index.html ]; then
+            APP_DIR=EduTrack-SCM-Starter/src
+          else
+            echo "::error::app.js and index.html not found in src/ or EduTrack-SCM-Starter/src/"
+            exit 1
+          fi
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
+          echo "Testing app in: $APP_DIR"
+
+      - name: Install test tools
+        run: npm install --no-save htmlhint jsdom
+
+      - name: HTML check (index.html)
+        run: npx htmlhint "$APP_DIR/index.html"
+
+      - name: JavaScript syntax check (app.js)
+        run: node --check "$APP_DIR/app.js"
+
+      - name: Run unit tests (TC-02, TC-03)
+        run: node --test tests/unit/login.test.js
