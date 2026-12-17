@@ -1,5 +1,8 @@
 # EduTrack Test Cases
 
+
+> **SUPERSEDED:** This is the original starter draft and is no longer maintained. The controlled test case document is `tests/test-cases.md` (CI-010, TC-01 to TC-08).
+> 
 | Test ID | Requirement | Test steps | Expected result | Actual result | Status |
 |---|---|---|---|---|---|
 | TC-001 | FR-01, FR-02 | Enter non-empty username/password and submit | Dashboard appears | To be recorded by QA | Not run |
