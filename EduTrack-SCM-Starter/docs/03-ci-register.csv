@@ -10,6 +10,6 @@ CI-008,Style sheet,src/styles.css,Lead Developer,1.0,Planned
 CI-009,CI workflow (YAML),.github/workflows/ci.yml,QA Lead,1.0,Planned
 CI-010,Test cases,tests/test-cases.md,QA Lead,1.0,Planned
 CI-011,Change log,docs/change-log.csv,Configuration Manager,1.0,Planned
-CI-013,Traceability matrix,EduTrack-SCM-Starter/docs/traceability-matrix.csv,Configuration Manager,1.0,Active
-CI-014,Release notes,EduTrack-SCM-Starter/RELEASE_NOTES.md,Project Manager,1.0,Planned
-CI-015,QA test results,EduTrack-SCM-Starter/tests/test-results.md,QA Lead,1.0,Planned
+CI-012,Traceability matrix,EduTrack-SCM-Starter/docs/traceability-matrix.csv,Configuration Manager,1.0,Active
+CI-013,Release notes,EduTrack-SCM-Starter/RELEASE_NOTES.md,Project Manager,1.0,Planned
+CI-014,QA test results,EduTrack-SCM-Starter/tests/test-results.md,QA Lead,1.0,Planned
