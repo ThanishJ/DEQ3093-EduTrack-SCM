@@ -1,5 +1,6 @@
 // EduTrack unit tests for the login form (CI-009 / CI-010)
 // Runs in GitHub Actions with: node --test tests/unit/login.test.js
+// APP_DIR is set by the workflow (src or EduTrack-SCM-Starter/src).
 // Covers TC-02 (wrong password rejected) and TC-03 (wrong username rejected).
 
 const test = require("node:test");
@@ -8,8 +9,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { JSDOM } = require("jsdom");
 
-const html = fs.readFileSync(path.join(__dirname, "../../src/index.html"), "utf8");
-const appJs = fs.readFileSync(path.join(__dirname, "../../src/app.js"), "utf8");
+const appDir = path.join(__dirname, "../..", process.env.APP_DIR || "src");
+const html = fs.readFileSync(path.join(appDir, "index.html"), "utf8");
+const appJs = fs.readFileSync(path.join(appDir, "app.js"), "utf8");
 
 // Load the page, run app.js, type a username/password and press Sign in.
 function tryLogin(username, password) {
