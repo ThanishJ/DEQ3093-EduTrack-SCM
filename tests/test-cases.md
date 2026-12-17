@@ -1,11 +1,25 @@
 # EduTrack Test Cases
-<!-- trigger CI -->
 
-| Test ID | Modul | Langkah (Steps) | Expected Result | Actual Result | Status |
-|---|---|---|---|---|---|
-| TC-01 | Login | Masukkan emel/username dan password yang sah, kemudian klik Login | Pengguna berjaya log masuk dan dibawa ke halaman utama/dashboard | | Pending |
-| TC-02 | Login | Masukkan password yang salah dan klik Login | Sistem memaparkan mesej ralat dan menghalang akses | | Pending |
-| TC-03 | Profile | Buka halaman Profile, kemas kini maklumat diri dan klik Save | Maklumat profil berjaya disimpan dan dipaparkan semula | | Pending |
-| TC-04 | Portfolio | Tambah item portfolio baharu dengan maklumat lengkap dan simpan | Item portfolio baharu muncul dalam senarai portfolio pelajar | | Pending |
-| TC-05 | Assessment | Rekod atau lihat markah penilaian pelajar | Markah berjaya direkod dan jumlah/gred dikira dengan tepat | | Pending |
-| TC-06 | Export | Klik butang Export untuk memuat turun laporan portfolio | Fail laporan berjaya dijana dan dimuat turun | | Pending |
+| Field | Details |
+|---|---|
+| CI ID | CI-010 |
+| File | tests/test-cases.md |
+| Version | 1.1 |
+| Owner | QA Lead (Iwana Qistyna) |
+| Linked requirements | docs/02-requirements.md (FR-01 to FR-07) |
+
+## Test Cases
+
+| Test ID | Requirement | Related CR | Test Steps | Test Data | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|---|
+| TC-01 | FR-01, FR-02 (UR-01) | CR-001 | 1. Open `src/index.html` 2. Enter username and password 3. Click Sign in | Username: `student01` / Password: `Edu@2026` | Login succeeds; student dashboard is displayed | | Not run |
+| TC-02 | FR-01 | – | 1. Open login page 2. Enter correct username with wrong password 3. Click Sign in | Username: `student01` / Password: `Wrong@123` | Login is rejected; error message is shown; dashboard stays hidden | | Not run |
+| TC-03 | FR-01 | – | 1. Open login page 2. Enter wrong username with correct password 3. Click Sign in | Username: `student99` / Password: `Edu@2026` | Login is rejected; error message is shown; dashboard stays hidden | | Not run |
+| TC-04 | FR-06 (UR-03) | CR-002 | 1. Log in successfully 2. Click Export report | Valid login (as TC-01) | A report file is downloaded containing student name, student ID, GPA and assessment results | | Not run |
+| TC-05 | FR-04, FR-05 (UR-02) | CR-003 | 1. Log in successfully 2. Check the Assessments and Portfolio sections | Valid login (as TC-01) | Dashboard shows all 4 assessments (name, score, status) and all 3 portfolio items; counters show 4 and 3 | | Not run |
+| TC-06 | FR-03 | – | 1. Log in successfully 2. Check the profile section | Valid login (as TC-01) | Student ID, programme and email are displayed | | Not run |
+| TC-07 | FR-07 (UR-04) | – | 1. Log in successfully 2. Click Sign out | Valid login (as TC-01) | Login screen reappears and the form is cleared | | Not run |
+
+## Notes
+- TC-01 to TC-05 are required by the QA checklist. TC-06 and TC-07 make sure every functional requirement (FR-01 to FR-07) has at least one test for the traceability matrix.
+- Actual results are recorded only after real execution, in `docs/qa-test-results-v1.0.0.md` and `docs/qa-test-results-v1.1.0.md`.
