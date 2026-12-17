@@ -19,29 +19,27 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check that src/ exists
-        id: src
+      - name: Find app folder (src/ or EduTrack-SCM-Starter/src/)
         run: |
           if [ -f src/app.js ] && [ -f src/index.html ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-            echo "src/app.js and src/index.html found."
+            APP_DIR=src
+          elif [ -f EduTrack-SCM-Starter/src/app.js ] && [ -f EduTrack-SCM-Starter/src/index.html ]; then
+            APP_DIR=EduTrack-SCM-Starter/src
           else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::src/ not merged yet - HTML, JS and unit test steps skipped."
+            echo "::error::app.js and index.html not found in src/ or EduTrack-SCM-Starter/src/"
+            exit 1
           fi
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
+          echo "Testing app in: $APP_DIR"
 
       - name: Install test tools
-        if: steps.src.outputs.ready == 'true'
         run: npm install --no-save htmlhint jsdom
 
-      - name: HTML check (src/index.html)
-        if: steps.src.outputs.ready == 'true'
-        run: npx htmlhint src/index.html
+      - name: HTML check (index.html)
+        run: npx htmlhint "$APP_DIR/index.html"
 
-      - name: JavaScript syntax check (src/app.js)
-        if: steps.src.outputs.ready == 'true'
-        run: node --check src/app.js
+      - name: JavaScript syntax check (app.js)
+        run: node --check "$APP_DIR/app.js"
 
-      - name: Run unit tests
-        if: steps.src.outputs.ready == 'true'
+      - name: Run unit tests (TC-02, TC-03)
         run: node --test tests/unit/login.test.js
