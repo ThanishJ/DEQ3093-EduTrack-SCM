@@ -1,12 +1,47 @@
-name: CI
+name: EduTrack CI
+
+# CI-009: runs on every push and pull request to develop and main
 on:
   push:
+    branches: [develop, main]
   pull_request:
+    branches: [develop, main]
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Check JavaScript syntax
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check that src/ exists
+        id: src
         run: |
-          if [ -f src/app.js ]; then node --check src/app.js; else echo "src/app.js belum ada"; fi
+          if [ -f src/app.js ] && [ -f src/index.html ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "src/app.js and src/index.html found."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::src/ not merged yet - HTML, JS and unit test steps skipped."
+          fi
+
+      - name: Install test tools
+        if: steps.src.outputs.ready == 'true'
+        run: npm install --no-save htmlhint jsdom
+
+      - name: HTML check (src/index.html)
+        if: steps.src.outputs.ready == 'true'
+        run: npx htmlhint src/index.html
+
+      - name: JavaScript syntax check (src/app.js)
+        if: steps.src.outputs.ready == 'true'
+        run: node --check src/app.js
+
+      - name: Run unit tests
+        if: steps.src.outputs.ready == 'true'
+        run: node --test tests/unit/login.test.js
