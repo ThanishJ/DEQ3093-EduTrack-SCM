@@ -1,5 +1,5 @@
-CR ID,Title,Status,Decision,Priority,Affected CIs,Branch,PR,Verification
-CR-001,Fix demo login validation,Submitted,Pending,Critical,CI-006; CI-007,hotfix/login-authentication,,Pending
-CR-002,Add PDF-style report export,Submitted,Pending,Medium,CI-006; CI-007,feature/pdf-export,,Pending
-CR-003,Improve dashboard rendering efficiency,Submitted,Pending,Medium,CI-006,feature/dashboard-optimization,,Pending
-CR-004,Add QR attendance feature,Submitted,Pending,Low,CI-001; CI-002,,Not applicable,Deferred candidate
+CR ID,Issue,Title,Type,Priority,Affected CIs,Submitted,Approval,Decision,Branch,PR,Implemented,Verified,Status
+CR-001,#9,Login rejects valid passwords,Critical defect,Critical,CI-006; CI-007; CI-015,18 Dec 2026,PM fast-track,Approved,hotfix/CR-001-login-bug,#18; #19,18 Dec 2026,Pass (TC-01 to TC-03; 7/7),Closed
+CR-002,#11,Export assessment report as PDF,New requirement,Medium,CI-006; CI-007; CI-008; CI-010,18 Dec 2026,CCB,Approved,feature/CR-002-pdf-export,#21,18 Dec 2026,Pass (TC-04; 8/8),Closed
+CR-003,#8,Improve dashboard performance,Performance,Medium,CI-006; CI-010,18 Dec 2026,CCB,Approved,fix/CR-003-db-optimization,#20,18 Dec 2026,Pass (TC-05; TC-08; 8/8),Closed
+CR-004,#10,Add QR attendance feature,Enhancement,Low,CI-001; CI-002,18 Dec 2026,CCB,Deferred to v2.0,,,Not implemented,Not applicable,Retained (Deferred)
