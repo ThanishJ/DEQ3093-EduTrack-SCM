@@ -8,7 +8,7 @@
 | FR-03 | The dashboard shall display the student's ID, programme and email. |
 | FR-04 | The dashboard shall display academic portfolio entries. |
 | FR-05 | The dashboard shall display assessment names, scores and completion status. |
-| FR-06 | The system shall provide a simulated assessment report export. |
+| FR-06 | The system shall provide a simulated assessment PDF export. |
 | FR-07 | The system shall allow the user to sign out and return to the login screen. |
 
 ## Non-Functional Requirements
